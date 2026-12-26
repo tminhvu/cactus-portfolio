@@ -13,6 +13,138 @@ const meta = {
 const MAX_POSTS = 10;
 const allPosts = await Astro.glob<Post>("./posts/*.md");
 const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
+
+interface PlayAppItem {
+	name: string;
+	url: string;
+	category: string;
+	downloads?: string;
+	description: string;
+	repoUrl?: string;
+}
+
+const playApps: PlayAppItem[] = [
+	{
+		name: "Simple Pomodoro Timer",
+		url: "https://play.google.com/store/apps/details?id=com.tminhvu.pomodoro",
+		category: "Education",
+		downloads: "10K+",
+		description: "A simple pomodoro timer with no gimmicks.",
+	},
+	{
+		name: "moneyTracker - Expense Tracker",
+		url: "https://play.google.com/store/apps/details?id=com.tminhvu.moneytracker",
+		category: "Finance",
+		description: "Record your spending every day. Quick and simple. Constantly improving.",
+	},
+	{
+		name: "Price Cal - Shopping tracker",
+		url: "https://play.google.com/store/apps/details?id=com.tminhvu.pricecal",
+		category: "Lifestyle",
+		description: "Keeping track of items in your cart.",
+		repoUrl: "https://github.com/tminhvu/pricecal",
+	},
+];
+
+interface ProjectItem {
+	name: string;
+	url: string;
+	tag: string;
+	description: string;
+	secondaryLink?: {
+		label: string;
+		url: string;
+	};
+	creditLink?: {
+		label: string;
+		url: string;
+	};
+}
+
+const projects: ProjectItem[] = [
+	{
+		name: "nvim_lazies",
+		url: "https://github.com/tminhvu/nvim_lazies",
+		tag: "Lua",
+		description: "Config Neovim dùng Lazy.nvim (hỗ trợ cả Linux và Windows).",
+	},
+	{
+		name: "excel-normalizer",
+		url: "https://github.com/tminhvu/excel-normalizer",
+		tag: "HTML/JS",
+		description:
+			"Công cụ web chạy hoàn toàn offline giúp chuẩn hóa định dạng hiển thị file .xlsx mà không làm hỏng dữ liệu hay công thức.",
+	},
+	{
+		name: "desktop-niri",
+		url: "https://github.com/tminhvu/desktop-niri",
+		tag: "Wayland",
+		description:
+			"Cấu hình desktop Linux dùng Niri với Waybar, Fuzzel, Fcitx 5 Bamboo và DankMaterialShell.",
+	},
+	{
+		name: "pricecal",
+		url: "https://github.com/tminhvu/pricecal",
+		tag: "Flutter",
+		description: "Ứng dụng Flutter đơn giản để tính tổng tiền sản phẩm khi đi mua sắm.",
+	},
+	{
+		name: "mellow.nvim",
+		url: "https://github.com/tminhvu/mellow.nvim",
+		tag: "Lua",
+		description: "Dark colorscheme nhẹ mắt, dựa trên",
+		creditLink: {
+			label: "kvrohit/mellow.nvim",
+			url: "https://github.com/kvrohit/mellow.nvim",
+		},
+	},
+	{
+		name: "cactus-portfolio",
+		url: "https://github.com/tminhvu/cactus-portfolio",
+		tag: "Astro",
+		description: "Chính là cái blog này đây, dùng Astro với mỗi Post là một file Markdown.",
+	},
+	{
+		name: "purplerain-lua",
+		url: "https://github.com/tminhvu/purplerain-lua",
+		tag: "LÖVE2D",
+		description: "Purple rain coding challenge với Lua và thư viện đồ họa Love2d.",
+	},
+	{
+		name: "snake-lua",
+		url: "https://github.com/tminhvu/snake-lua",
+		tag: "LÖVE2D",
+		description: "Game rắn săn mồi viết bằng Lua và Love2d.",
+	},
+	{
+		name: "flappy_bord",
+		url: "https://github.com/tminhvu/flappy_bord",
+		tag: "LÖVE2D",
+		description: "Flappy Bird clone viết bằng Lua và Love2d.",
+	},
+	{
+		name: "monte-carlo-pi-estimator",
+		url: "https://github.com/tminhvu/monte-carlo-pi-estimator",
+		tag: "Lua",
+		description: "Ước lượng số Pi bằng phương pháp Monte Carlo với Lua.",
+	},
+	{
+		name: "st",
+		url: "https://github.com/tminhvu/st",
+		tag: "C",
+		description: "Bản build cá nhân của terminal suckless st viết bằng C.",
+	},
+	{
+		name: "shop",
+		url: "https://github.com/tminhvu/shop",
+		tag: "React",
+		description: "Web thương mại điện tử full-stack dùng React, MongoDB và JWT.",
+		secondaryLink: {
+			label: "shop-server",
+			url: "https://github.com/tminhvu/shop-server",
+		},
+	},
+];
 ---
 
 <PageLayout meta={meta}>
@@ -61,60 +193,127 @@ const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
 			}
 		</ul>
 	</section>
+	<section class="mt-16" aria-label="Google Play Apps">
+		<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+			<h2 class="text-xl title">Google Play Apps</h2>
+			<a
+				href="https://play.google.com/store/apps/developer?id=tminhvu"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="cactus-link text-xs"
+			>
+				Developer profile ↗
+			</a>
+		</div>
+		<ul class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+			{
+				playApps.map((app) => (
+					<li class="flex flex-col justify-between rounded-lg border border-textColor/15 bg-textColor/[0.03] p-4 transition-colors hover:border-accent/60 hover:bg-textColor/[0.06]">
+						<div>
+							<div class="flex flex-wrap items-center gap-1.5">
+								<span class="rounded border border-textColor/15 px-2 py-0.5 text-xs text-textColor/75">
+									{app.category}
+								</span>
+								{app.downloads && (
+									<span class="rounded border border-accent/40 px-2 py-0.5 text-xs text-accent">
+										{app.downloads}
+									</span>
+								)}
+							</div>
+							<h3 class="mt-3 font-semibold leading-snug">
+								<a
+									href={app.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="cactus-link text-accent-2"
+								>
+									{app.name}
+								</a>
+							</h3>
+							<p class="mt-2 text-xs leading-relaxed text-textColor/85">
+								{app.description}
+							</p>
+						</div>
+						<div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+							<a
+								href={app.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="cactus-link whitespace-nowrap"
+							>
+								Google Play ↗
+							</a>
+							{app.repoUrl && (
+								<a
+									href={app.repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="cactus-link whitespace-nowrap text-textColor/75"
+								>
+									GitHub ↗
+								</a>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 	<section class="mt-16">
 		<h2 class="mb-4 text-xl title">Projects</h2>
-		<ul class="space-y-4 sm:space-y-2">
-			<li>
-				<a
-					href="https://github.com/tminhvu/mellow.nvim"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-block cactus-link"
-					>tminhvu/mellow.nvim
-				</a>:
-				<p class="inline-block sm:mt-2">
-                    Dark colorscheme nhẹ mắt, dựa trên
-                    <a
-                        href="https://github.com/kvrohit/mellow.nvim"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-block cactus-link"
-                        >kvrohit/mellow.nvim
-                    </a>
-				</p>
-			</li>
-			<li>
-				<a
-					href="https://github.com/tminhvu/nvim"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-block cactus-link"
-					>NVIM dot files
-				</a>:
-				<p class="inline-block sm:mt-2">
-                    Neovim config của mình
-				</p>
-			</li>
-            <li>
-				<a
-					href="https://github.com/tminhvu/cactus-portfolio"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-block cactus-link"
-					>cactus-portfolio
-				</a>:
-				<p class="inline-block sm:mt-2">Chính là cái blog này đây, dùng Astro với mỗi Post là một file Markdown</p>
-			</li>
-			<li>
-				<a
-					href="https://github.com/tminhvu/purplerain-lua"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-block cactus-link"
-					>purplerain-lua
-				</a>:
-				<p class="inline-block sm:mt-2">Purple rain coding challenge với Lua và thư viện đồ họa Love2d</p>
-			</li>
+		<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			{
+				projects.map((project) => (
+					<li class="flex flex-col justify-between rounded-lg border border-textColor/15 bg-textColor/[0.03] p-4 transition-colors hover:border-accent/60 hover:bg-textColor/[0.06]">
+						<div>
+							<div class="flex items-start justify-between gap-2">
+								<div class="flex flex-wrap items-center gap-x-1.5 font-semibold">
+									<a
+										href={project.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="cactus-link text-accent-2"
+									>
+										{project.name}
+									</a>
+									{project.secondaryLink && (
+										<>
+											<span class="text-textColor/50">&amp;</span>
+											<a
+												href={project.secondaryLink.url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="cactus-link text-accent-2"
+											>
+												{project.secondaryLink.label}
+											</a>
+										</>
+									)}
+								</div>
+								<span class="shrink-0 rounded border border-textColor/15 px-2 py-0.5 text-xs text-textColor/75">
+									{project.tag}
+								</span>
+							</div>
+							<p class="mt-2.5 text-xs leading-relaxed text-textColor/85">
+								{project.description}
+								{project.creditLink && (
+									<>
+										{" "}
+										<a
+											href={project.creditLink.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="cactus-link"
+										>
+											{project.creditLink.label}
+										</a>
+									</>
+								)}
+							</p>
+						</div>
+					</li>
+				))
+			}
 		</ul>
 	</section>
 </PageLayout>
