@@ -28,9 +28,72 @@ const isAbout = pathname === "/about" || pathname === "/about/";
 			>
 				About
 			</a>
+			<button
+				type="button"
+				id="theme-toggle-btn"
+				class="theme-btn"
+				aria-label="Toggle color theme"
+				title="Toggle light/dark mode"
+			>
+				<svg
+					class="icon-sun"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2" />
+					<path d="M12 20v2" />
+					<path d="m4.93 4.93 1.41 1.41" />
+					<path d="m17.66 17.66 1.41 1.41" />
+					<path d="M2 12h2" />
+					<path d="M20 12h2" />
+					<path d="m6.34 17.66-1.41 1.41" />
+					<path d="m19.07 4.93-1.41 1.41" />
+				</svg>
+				<svg
+					class="icon-moon"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+				</svg>
+			</button>
 		</nav>
 	</div>
 </header>
+
+<script is:inline>
+	(function () {
+		const btn = document.getElementById("theme-toggle-btn");
+		if (!btn) return;
+		btn.addEventListener("click", function () {
+			const root = document.documentElement;
+			const nextIsDark = !root.classList.contains("dark");
+			root.classList.toggle("dark", nextIsDark);
+			try {
+				localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+			} catch (_) {}
+			const meta = document.querySelector("meta[name='theme-color']");
+			if (meta) {
+				meta.setAttribute("content", nextIsDark ? "#141413" : "#f7f4ee");
+			}
+		});
+	})();
+</script>
 
 <style>
 	.site-header {
@@ -38,7 +101,7 @@ const isAbout = pathname === "/about" || pathname === "/about/";
 		top: 0;
 		z-index: 30;
 		height: 60px;
-		background: rgba(20, 20, 19, 0.86);
+		background: var(--header-bg);
 		backdrop-filter: blur(10px);
 		border-bottom: 1px solid var(--border);
 	}
@@ -85,5 +148,41 @@ const isAbout = pathname === "/about" || pathname === "/about/";
 	.nav-link:hover,
 	.nav-link-active {
 		color: var(--text);
+	}
+
+	.theme-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border-radius: 8px;
+		background: var(--surface);
+		border: 1px solid var(--border-strong);
+		color: var(--text-secondary);
+		cursor: pointer;
+		transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+	}
+
+	.theme-btn:hover {
+		color: var(--text);
+		background: var(--raised);
+	}
+
+	.icon-sun {
+		display: none;
+	}
+
+	.icon-moon {
+		display: block;
+	}
+
+	:global(.dark) .icon-sun {
+		display: block;
+	}
+
+	:global(.dark) .icon-moon {
+		display: none;
 	}
 </style>

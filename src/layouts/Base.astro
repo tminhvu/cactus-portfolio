@@ -19,6 +19,19 @@ const {
 <html lang={siteMeta.lang} class="dark">
 	<head>
 		<BaseHead title={title} description={description} image={image} />
+		<script is:inline>
+			(function () {
+				const stored =
+					typeof localStorage !== "undefined" ? localStorage.getItem("theme") : null;
+				const isDark = stored ? stored === "dark" : true;
+				const root = document.documentElement;
+				root.classList.toggle("dark", isDark);
+				const meta = document.querySelector("meta[name='theme-color']");
+				if (meta) {
+					meta.setAttribute("content", isDark ? "#141413" : "#f7f4ee");
+				}
+			})();
+		</script>
 	</head>
 	<body>
 		<SkipLink />

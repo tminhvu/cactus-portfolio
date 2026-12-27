@@ -3,20 +3,55 @@
 @tailwind utilities;
 
 :root {
+	color-scheme: light;
+	--bg: #f7f4ee;
+	--surface: #fdfbf7;
+	--surface-hover: #f5f1e9;
+	--raised: #efe9df;
+	--raised-hover: #e7dfd2;
+	--header-bg: rgba(247, 244, 238, 0.88);
+	--border: rgba(31, 27, 22, 0.09);
+	--border-strong: rgba(31, 27, 22, 0.18);
+	--text: #1f1b16;
+	--text-secondary: #5e554a;
+	--text-muted: #7b7266;
+	--accent: #2f6f44;
+	--accent-border: rgba(47, 111, 68, 0.32);
+	--accent-underline: rgba(47, 111, 68, 0.42);
+	--accent-ink: #fdfbf7;
+	--hero-bg-rgb: 247, 244, 238;
+	--hero-img-opacity: 0.78;
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	--theme-bg: 40 33% 95%;
+	--theme-text: 33 17% 10%;
+	--theme-link: 140 40% 31%;
+	--theme-accent: 140 40% 31%;
+	--theme-accent-2: 33 17% 10%;
+	--theme-quote: 140 40% 31%;
+	--theme-menu-bg: rgba(247, 244, 238, 0.88);
+}
+
+:root.dark {
 	color-scheme: dark;
 	--bg: #141413;
 	--surface: #1b1a18;
+	--surface-hover: #1f1e1b;
 	--raised: #242220;
+	--raised-hover: #2b2926;
+	--header-bg: rgba(20, 20, 19, 0.86);
 	--border: rgba(239, 233, 222, 0.08);
 	--border-strong: rgba(239, 233, 222, 0.16);
 	--text: #efe9de;
 	--text-secondary: #aaa398;
 	--text-muted: #8a847a;
 	--accent: #8fc49c;
+	--accent-border: rgba(143, 196, 156, 0.28);
+	--accent-underline: rgba(143, 196, 156, 0.4);
 	--accent-ink: #121714;
-	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--hero-bg-rgb: 20, 20, 19;
+	--hero-img-opacity: 0.92;
 
-	/* Keep legacy theme tokens mapped cleanly */
 	--theme-bg: 60 3% 8%;
 	--theme-text: 38 35% 90%;
 	--theme-link: 135 32% 66%;
@@ -107,12 +142,12 @@ button:focus-visible {
 
 a.keycap:hover {
 	color: var(--text);
-	border-color: rgba(239, 233, 222, 0.3);
+	border-color: var(--border-strong);
 }
 
 .keycap-accent {
 	color: var(--accent);
-	border-color: rgba(143, 196, 156, 0.28);
+	border-color: var(--accent-border);
 }
 
 /* Cards */
@@ -125,7 +160,7 @@ a.keycap:hover {
 
 .card:hover {
 	border-color: var(--border-strong);
-	background: #1f1e1b;
+	background: var(--surface-hover);
 }
 
 /* Buttons */
@@ -167,8 +202,8 @@ a.keycap:hover {
 }
 
 .btn-secondary:hover {
-	border-color: rgba(239, 233, 222, 0.28);
-	background: #2b2926;
+	border-color: var(--border-strong);
+	background: var(--raised-hover);
 }
 
 /* Section typography */
@@ -286,7 +321,7 @@ a.keycap:hover {
 	color: var(--accent);
 	text-decoration: underline;
 	text-underline-offset: 3px;
-	text-decoration-color: rgba(143, 196, 156, 0.4);
+	text-decoration-color: var(--accent-underline);
 	transition: text-decoration-color 150ms var(--ease);
 }
 
@@ -337,6 +372,7 @@ a.keycap:hover {
 	padding: 0;
 	border: 0;
 	background: transparent;
+	color: #efe9de;
 	font-size: 13px;
 }
 
