@@ -11,14 +11,22 @@ const {
 	image,
 } = Astro.props as Props;
 
-const titleSeparator = "•";
-const siteTitle = `${title} ${titleSeparator} ${siteMeta.title}`;
+const siteTitle =
+	title === siteMeta.title ? siteMeta.title : `${title} — ${siteMeta.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+	rel="stylesheet"
+/>
 
 <!-- Primary Meta Tags -->
 <title>{siteTitle}</title>
@@ -29,7 +37,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" href="/images/icon/192x192.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content={siteMeta.themeColorLight} />
+<meta name="theme-color" content={siteMeta.themeColorDark} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:locale" content={siteMeta.ogLocale} />

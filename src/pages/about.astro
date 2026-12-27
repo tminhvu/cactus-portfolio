@@ -1,34 +1,211 @@
 ---
 import PageLayout from "@/layouts/Base";
-import { Image } from "@astrojs/image/components";
-import aboutImg from "../assets/about-astro.png";
 
 const meta = {
 	title: "About",
-	description: "I'm a starter theme for Astro",
+	description: "About tminhvu — Linux, Neovim, Lua, and Android developer.",
 };
 ---
 
 <PageLayout meta={meta}>
-	<div class="space-y-6">
-		<h1 class="title">About</h1>
-		<p>
-			Xin chào, mình là tminhvu, sở thích nghịch máy tính. Và đây là một trong những thành quả của mình.
-		</p>
+	<div class="container-shell page-shell">
+		<div class="about-grid">
+			<div class="about-main">
+				<div class="about-id">
+					<img
+						src="/images/avatar.png"
+						alt="tminhvu"
+						width="64"
+						height="64"
+						class="about-avatar"
+					/>
+					<div>
+						<h1 class="page-title">About</h1>
+						<p class="font-mono-meta about-handle">tminhvu</p>
+					</div>
+				</div>
 
-        <figure class="mx-auto max-w-screen-md text-center">
-            <svg aria-hidden="true" class="mx-auto mb-3 w-12 h-12 text-gray-400 dark:text-gray-600" viewBox="0 0 24 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.017 18L14.017 10.609C14.017 4.905 17.748 1.039 23 0L23.995 2.151C21.563 3.068 20 5.789 20 8H24V18H14.017ZM0 18V10.609C0 4.905 3.748 1.038 9 0L9.996 2.151C7.563 3.068 6 5.789 6 8H9.983L9.983 18L0 18Z" fill="currentColor"/></svg>
-            <blockquote>
-                <p class="text-2xl italic font-medium text-gray-900 dark:text-white">
-                What is the most important step that a man can take? It is not the first step. It is the next step. Always the next step.
-                </p>
-            </blockquote>
-            <figcaption class="flex justify-center items-center mt-6 space-x-3">
-                    <div class="flex items-center divide-x-2 divide-gray-500 dark:divide-gray-700">
-                    <cite class="pr-3 font-medium text-gray-900 dark:text-white">Brandon Sanderson</cite>
-                    <cite class="pl-3 text-sm font-light text-gray-500 dark:text-gray-400">Oathbringer</cite>
-                </div>
-            </figcaption>
-        </figure>
+				<div class="article-prose about-copy">
+					<p>
+						I like tinkering with computers, building focused utility apps, and keeping my Linux and Neovim workflow fast and reproducible.
+					</p>
+					<p>
+						Most of what lives here is either an Android app published on
+						<a
+							href="https://play.google.com/store/apps/developer?id=tminhvu"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Google Play</a
+						>, a small open-source project on
+						<a
+							href="https://github.com/tminhvu"
+							target="_blank"
+							rel="noopener noreferrer"
+							>GitHub</a
+						>, or notes written down so I can remember how I set things up.
+					</p>
+				</div>
+
+				<figure class="card quote-card">
+					<blockquote class="quote-text">
+						What is the most important step that a man can take? It is not the first step. It is the next step. Always the next step.
+					</blockquote>
+					<figcaption class="quote-cap">
+						<span>Brandon Sanderson</span>
+						<span class="quote-sep">·</span>
+						<span class="quote-book">Oathbringer</span>
+					</figcaption>
+				</figure>
+			</div>
+
+			<aside class="about-aside">
+				<div class="card aside-card">
+					<h2 class="aside-title">Daily stack</h2>
+					<div class="aside-tags">
+						<span class="keycap">Linux</span>
+						<span class="keycap">Niri</span>
+						<span class="keycap">Neovim</span>
+						<span class="keycap">Lua</span>
+						<span class="keycap">Flutter</span>
+						<span class="keycap">C</span>
+						<span class="keycap">Astro</span>
+					</div>
+				</div>
+
+				<div class="card aside-card">
+					<h2 class="aside-title">Links</h2>
+					<ul class="aside-links">
+						<li>
+							<a
+								href="https://github.com/tminhvu"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="quiet-link"
+							>
+								GitHub
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M7 17 17 7" />
+									<path d="M7 7h10v10" />
+								</svg>
+							</a>
+						</li>
+						<li>
+							<a
+								href="https://play.google.com/store/apps/developer?id=tminhvu"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="quiet-link"
+							>
+								Google Play
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M7 17 17 7" />
+									<path d="M7 7h10v10" />
+								</svg>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</aside>
+		</div>
 	</div>
 </PageLayout>
+
+<style>
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 40px;
+		align-items: start;
+	}
+
+	@media (min-width: 860px) {
+		.about-grid {
+			grid-template-columns: minmax(0, 1fr) 280px;
+		}
+	}
+
+	.about-id {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 28px;
+	}
+
+	.about-avatar {
+		width: 64px;
+		height: 64px;
+		border-radius: 14px;
+		border: 1px solid var(--border-strong);
+		object-fit: cover;
+	}
+
+	.about-handle {
+		margin: 4px 0 0;
+		font-size: 13px;
+		color: var(--text-muted);
+	}
+
+	.about-copy {
+		max-width: 620px;
+	}
+
+	.quote-card {
+		margin: 36px 0 0;
+		padding: 24px;
+		max-width: 620px;
+	}
+
+	.quote-text {
+		margin: 0;
+		font-size: 18px;
+		line-height: 1.55;
+		color: var(--text);
+		font-weight: 400;
+	}
+
+	.quote-cap {
+		margin-top: 16px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 13px;
+		color: var(--text-secondary);
+	}
+
+	.quote-sep,
+	.quote-book {
+		color: var(--text-muted);
+	}
+
+	.about-aside {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.aside-card {
+		padding: 20px;
+	}
+
+	.aside-title {
+		margin: 0 0 14px;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	.aside-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.aside-links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+</style>

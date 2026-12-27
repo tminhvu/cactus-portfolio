@@ -1,144 +1,196 @@
 ---
 import PageLayout from "@/layouts/Base";
-import BlogPostPreview from "@/components/BlogPostPreview";
-import SocialList from "@/components/SocialList";
 import { sortMDByDate } from "@/util";
 import type { Post } from "@/types";
 
 const meta = {
-	title: "Internet trash bin",
-	description: "tminhvu's personal blog, where I post about my opinion on Neovim, Linux, BSPWM, C, Lua, JS, React and more",
+	title: "tminhvu",
+	description:
+		"Personal engineering notebook and software archive — published Google Play apps, Wayland setups, Neovim tooling, and Lua games.",
 };
 
-const MAX_POSTS = 10;
 const allPosts = await Astro.glob<Post>("./posts/*.md");
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
+const allPostsByDate = sortMDByDate(allPosts);
+
+function formatPostDate(dateStr: string) {
+	const d = new Date(dateStr);
+	return d.toLocaleDateString("en-GB", {
+		day: "2-digit",
+		month: "short",
+		year: "numeric",
+	});
+}
 
 interface PlayAppItem {
 	name: string;
-	url: string;
+	subtitle: string;
+	postUrl: string;
+	playUrl: string;
+	icon: string;
 	category: string;
 	downloads?: string;
 	description: string;
 	repoUrl?: string;
 }
 
-const playApps: PlayAppItem[] = [
+const leadApp: PlayAppItem = {
+	name: "Simple Pomodoro Timer",
+	subtitle: "Focus timer for Android",
+	postUrl: "/posts/shipping-small-android-apps",
+	playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pomodoro",
+	icon: "/images/apps/pomodoro.png",
+	category: "Education",
+	downloads: "10K+ installs",
+	description:
+		"A straightforward Pomodoro timer with no gimmicks, onboarding walls, or clutter. Start a session, take a break, stay in flow.",
+};
+
+const secondaryApps: PlayAppItem[] = [
 	{
-		name: "Simple Pomodoro Timer",
-		url: "https://play.google.com/store/apps/details?id=com.tminhvu.pomodoro",
-		category: "Education",
-		downloads: "10K+",
-		description: "A simple pomodoro timer with no gimmicks.",
-	},
-	{
-		name: "moneyTracker - Expense Tracker",
-		url: "https://play.google.com/store/apps/details?id=com.tminhvu.moneytracker",
+		name: "moneyTracker",
+		subtitle: "Daily expense log",
+		postUrl: "/posts/shipping-small-android-apps",
+		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.moneytracker",
+		icon: "/images/apps/moneytracker.png",
 		category: "Finance",
-		description: "Record your spending every day. Quick and simple. Constantly improving.",
+		description:
+			"Record daily spending quickly and offline without mandatory accounts or complex budgeting screens.",
 	},
 	{
-		name: "Price Cal - Shopping tracker",
-		url: "https://play.google.com/store/apps/details?id=com.tminhvu.pricecal",
+		name: "Price Cal",
+		subtitle: "In-store cart calculator",
+		postUrl: "/posts/pricecal-flutter-shopping-tracker",
+		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pricecal",
+		icon: "/images/apps/pricecal.png",
 		category: "Lifestyle",
-		description: "Keeping track of items in your cart.",
+		description:
+			"Track items, photos, and running totals in your shopping basket before checkout.",
 		repoUrl: "https://github.com/tminhvu/pricecal",
 	},
 ];
 
-interface ProjectItem {
+interface FeaturedProject {
 	name: string;
-	url: string;
+	postUrl: string;
+	repoUrl: string;
+	tag: string;
+	year: string;
+	image: string;
+	imageAlt: string;
+	description: string;
+}
+
+const featuredProjects: FeaturedProject[] = [
+	{
+		name: "desktop-niri",
+		postUrl: "/posts/desktop-niri-setup",
+		repoUrl: "https://github.com/tminhvu/desktop-niri",
+		tag: "Wayland",
+		year: "2026",
+		image: "/images/desktop-niri.png",
+		imageAlt: "Niri Wayland desktop wallpaper and visual environment",
+		description:
+			"Reproducible Ubuntu 26.04 desktop setup for Niri and DankMaterialShell with Waybar, Fuzzel, Fcitx 5 Bamboo, and a per-window mode watcher.",
+	},
+	{
+		name: "mellow.nvim",
+		postUrl: "/posts/nvim-lazies-cross-platform",
+		repoUrl: "https://github.com/tminhvu/mellow.nvim",
+		tag: "Lua",
+		year: "2025",
+		image:
+			"https://user-images.githubusercontent.com/1040966/196249241-173a1636-b74f-4767-b27f-2b3ed02cea26.png",
+		imageAlt: "Mellow.nvim dark colorscheme preview inside Kitty terminal",
+		description:
+			"Low-contrast dark colorscheme for Neovim with personal tweaks, forked from kvrohit/mellow.nvim.",
+	},
+	{
+		name: "flappy_bord",
+		postUrl: "/posts/lua-love2d-mini-games",
+		repoUrl: "https://github.com/tminhvu/flappy_bord",
+		tag: "LÖVE2D",
+		year: "2024",
+		image: "https://github.com/user-attachments/assets/d796a578-7c95-4a7c-a362-3fcce4e6f7e6",
+		imageAlt: "Flappy Bird clone gameplay preview built in Lua with LÖVE2D",
+		description:
+			"Modular Flappy Bird clone built in Lua with LÖVE2D, split across bird, pipe pair, scrolling base, and audio modules.",
+	},
+	{
+		name: "snake-lua",
+		postUrl: "/posts/lua-love2d-mini-games",
+		repoUrl: "https://github.com/tminhvu/snake-lua",
+		tag: "LÖVE2D",
+		year: "2024",
+		image: "https://github.com/user-attachments/assets/acdba2e9-74fb-4ebd-8a9b-b21c2456f65c",
+		imageAlt: "Snake game gameplay preview built in Lua with LÖVE2D",
+		description:
+			"Compact arcade Snake implementation in a single Lua file with retro pixel typography.",
+	},
+];
+
+interface CompactProject {
+	name: string;
+	postUrl?: string;
+	repoUrl: string;
 	tag: string;
 	description: string;
 	secondaryLink?: {
 		label: string;
 		url: string;
 	};
-	creditLink?: {
-		label: string;
-		url: string;
-	};
 }
 
-const projects: ProjectItem[] = [
+const moreProjects: CompactProject[] = [
 	{
 		name: "nvim_lazies",
-		url: "https://github.com/tminhvu/nvim_lazies",
+		postUrl: "/posts/nvim-lazies-cross-platform",
+		repoUrl: "https://github.com/tminhvu/nvim_lazies",
 		tag: "Lua",
-		description: "Config Neovim dùng Lazy.nvim (hỗ trợ cả Linux và Windows).",
+		description:
+			"Cross-platform Neovim configuration using lazy.nvim, Neovide, and Alacritty + tmux/psmux.",
 	},
 	{
 		name: "excel-normalizer",
-		url: "https://github.com/tminhvu/excel-normalizer",
+		postUrl: "/posts/excel-normalizer-offline-xlsx",
+		repoUrl: "https://github.com/tminhvu/excel-normalizer",
 		tag: "HTML/JS",
 		description:
-			"Công cụ web chạy hoàn toàn offline giúp chuẩn hóa định dạng hiển thị file .xlsx mà không làm hỏng dữ liệu hay công thức.",
-	},
-	{
-		name: "desktop-niri",
-		url: "https://github.com/tminhvu/desktop-niri",
-		tag: "Wayland",
-		description:
-			"Cấu hình desktop Linux dùng Niri với Waybar, Fuzzel, Fcitx 5 Bamboo và DankMaterialShell.",
-	},
-	{
-		name: "pricecal",
-		url: "https://github.com/tminhvu/pricecal",
-		tag: "Flutter",
-		description: "Ứng dụng Flutter đơn giản để tính tổng tiền sản phẩm khi đi mua sắm.",
-	},
-	{
-		name: "mellow.nvim",
-		url: "https://github.com/tminhvu/mellow.nvim",
-		tag: "Lua",
-		description: "Dark colorscheme nhẹ mắt, dựa trên",
-		creditLink: {
-			label: "kvrohit/mellow.nvim",
-			url: "https://github.com/kvrohit/mellow.nvim",
-		},
+			"Zero-backend offline browser tool that normalizes .xlsx display formats via JSZip without touching formulas.",
 	},
 	{
 		name: "cactus-portfolio",
-		url: "https://github.com/tminhvu/cactus-portfolio",
+		postUrl: "/about",
+		repoUrl: "https://github.com/tminhvu/cactus-portfolio",
 		tag: "Astro",
-		description: "Chính là cái blog này đây, dùng Astro với mỗi Post là một file Markdown.",
+		description: "This personal site and Markdown writing notebook, deployed on Vercel.",
 	},
 	{
 		name: "purplerain-lua",
-		url: "https://github.com/tminhvu/purplerain-lua",
+		postUrl: "/posts/lua-love2d-mini-games",
+		repoUrl: "https://github.com/tminhvu/purplerain-lua",
 		tag: "LÖVE2D",
-		description: "Purple rain coding challenge với Lua và thư viện đồ họa Love2d.",
-	},
-	{
-		name: "snake-lua",
-		url: "https://github.com/tminhvu/snake-lua",
-		tag: "LÖVE2D",
-		description: "Game rắn săn mồi viết bằng Lua và Love2d.",
-	},
-	{
-		name: "flappy_bord",
-		url: "https://github.com/tminhvu/flappy_bord",
-		tag: "LÖVE2D",
-		description: "Flappy Bird clone viết bằng Lua và Love2d.",
+		description: "Purple Rain coding challenge with depth-scaled raindrops and ambient audio.",
 	},
 	{
 		name: "monte-carlo-pi-estimator",
-		url: "https://github.com/tminhvu/monte-carlo-pi-estimator",
+		postUrl: "/posts/lua-love2d-mini-games",
+		repoUrl: "https://github.com/tminhvu/monte-carlo-pi-estimator",
 		tag: "Lua",
-		description: "Ước lượng số Pi bằng phương pháp Monte Carlo với Lua.",
+		description: "Real-time Monte Carlo visualization estimating pi inside a unit circle.",
 	},
 	{
 		name: "st",
-		url: "https://github.com/tminhvu/st",
+		postUrl: "/posts/patching-suckless-st-terminal",
+		repoUrl: "https://github.com/tminhvu/st",
 		tag: "C",
-		description: "Bản build cá nhân của terminal suckless st viết bằng C.",
+		description:
+			"Custom suckless st terminal build with 13 patches including HarfBuzz ligatures, alpha, and ring-buffer scrollback.",
 	},
 	{
 		name: "shop",
-		url: "https://github.com/tminhvu/shop",
+		repoUrl: "https://github.com/tminhvu/shop",
 		tag: "React",
-		description: "Web thương mại điện tử full-stack dùng React, MongoDB và JWT.",
+		description: "Full-stack e-commerce web app backed by MongoDB and JWT authentication.",
 		secondaryLink: {
 			label: "shop-server",
 			url: "https://github.com/tminhvu/shop-server",
@@ -148,172 +200,784 @@ const projects: ProjectItem[] = [
 ---
 
 <PageLayout meta={meta}>
-	<section>
-		<h1 class="mb-6 title">Xin chào!</h1>
-		<p class="mb-4">
-		    Đây là blog cá nhân, tạo bằng
-            <a
-            href="https://astro.build/"
-            target ="_blank"
-			rel="noopener noreferrer"
-			class="inline-block cactus-link"
-			> Astro
-		    </a>
-                , theme
-            <a
-            href="https://github.com/chrismwilliams/astro-theme-cactus"
-            target ="_blank"
-			rel="noopener noreferrer"
-			class="inline-block cactus-link"
-			> Astro Cactus
-		    </a>
-                , deploy bằng
-            <a
-            href="https://vercel.com"
-            target ="_blank"
-			rel="noopener noreferrer"
-			class="inline-block cactus-link"
-			> Vercel
-		    </a>
-		</p>
-        <p class="mb-4">
-            "Linux enjoyer, C admirer, Lua scripter, Neovim user"
-        </p>
-		<SocialList />
-	</section>
-	<section aria-label="Blog post list" class="mt-16">
-		<h2 class="mb-4 text-xl title">Blog posts</h2>
-		<ul class="space-y-4 sm:space-y-2">
-			{
-				allPostsByDate.map((p) => (
-					<li class="flex flex-wrap items-center gap-x-2 [&_q]:w-full">
-						<BlogPostPreview post={p} as="h2" />
-					</li>
-				))
-			}
-		</ul>
-	</section>
-	<section class="mt-16" aria-label="Google Play Apps">
-		<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-			<h2 class="text-xl title">Google Play Apps</h2>
-			<a
-				href="https://play.google.com/store/apps/developer?id=tminhvu"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="cactus-link text-xs"
-			>
-				Developer profile ↗
-			</a>
+	<section class="hero-wrap">
+		<div class="hero-scene" aria-hidden="true">
+			<img
+				src="/images/hero-desk.jpg"
+				alt=""
+				width="1920"
+				height="1080"
+				fetchpriority="high"
+			/>
 		</div>
-		<ul class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-			{
-				playApps.map((app) => (
-					<li class="flex flex-col justify-between rounded-lg border border-textColor/15 bg-textColor/[0.03] p-4 transition-colors hover:border-accent/60 hover:bg-textColor/[0.06]">
-						<div>
-							<div class="flex flex-wrap items-center gap-1.5">
-								<span class="rounded border border-textColor/15 px-2 py-0.5 text-xs text-textColor/75">
-									{app.category}
-								</span>
-								{app.downloads && (
-									<span class="rounded border border-accent/40 px-2 py-0.5 text-xs text-accent">
-										{app.downloads}
-									</span>
-								)}
-							</div>
-							<h3 class="mt-3 font-semibold leading-snug">
-								<a
-									href={app.url}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="cactus-link text-accent-2"
-								>
-									{app.name}
-								</a>
-							</h3>
-							<p class="mt-2 text-xs leading-relaxed text-textColor/85">
-								{app.description}
-							</p>
+		<div class="hero-fade" aria-hidden="true"></div>
+		<div class="container-shell">
+			<div class="hero-content">
+				<div class="hero-identity">
+					<img
+						src="/images/avatar.png"
+						alt="tminhvu"
+						width="40"
+						height="40"
+						class="hero-avatar"
+					/>
+					<span class="hero-handle font-mono-meta">tminhvu · Linux, Neovim, Android</span>
+				</div>
+				<h1 class="hero-title">Quiet tools for Linux, Neovim, and Android</h1>
+				<p class="hero-sub">
+					Personal engineering notebook and software archive — published Google Play apps, Wayland setups, Lua games, and offline utilities.
+				</p>
+				<div class="hero-actions">
+					<a href="#apps" class="btn-primary">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polygon points="6 3 20 12 6 21 6 3" />
+						</svg>
+						Google Play apps
+					</a>
+					<a
+						href="https://github.com/tminhvu"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn-secondary"
+					>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+							<path d="M9 18c-4.51 2-5-2-7-2" />
+						</svg>
+						GitHub
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="container-shell">
+		<!-- Google Play Apps: Asymmetric Showcase -->
+		<section id="apps" class="section-block" aria-label="Google Play Apps">
+			<div class="section-head">
+				<h2 class="section-title">Google Play apps</h2>
+				<a
+					href="https://play.google.com/store/apps/developer?id=tminhvu"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="section-link"
+				>
+					Developer profile
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M7 17 17 7" />
+						<path d="M7 7h10v10" />
+					</svg>
+				</a>
+			</div>
+
+			<div class="apps-grid">
+				<article class="card app-lead">
+					<div>
+						<div class="app-top">
+							<a href={leadApp.postUrl} class="app-id app-id-link">
+								<img
+									src={leadApp.icon}
+									alt={`${leadApp.name} icon`}
+									width="56"
+									height="56"
+									class="app-icon-lg"
+								/>
+								<div>
+									<h3 class="app-name">{leadApp.name}</h3>
+									<p class="app-sub">{leadApp.subtitle}</p>
+								</div>
+							</a>
+							<span class="keycap keycap-accent">{leadApp.downloads}</span>
 						</div>
-						<div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+						<p class="app-desc app-desc-lg">
+							{leadApp.description}
+						</p>
+					</div>
+					<div class="app-foot">
+						<div class="inline-links">
+							<a href={leadApp.postUrl} class="quiet-link">
+								Read note
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M5 12h14" />
+									<path d="m12 5 7 7-7 7" />
+								</svg>
+							</a>
 							<a
-								href={app.url}
+								href={leadApp.playUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="cactus-link whitespace-nowrap"
+								class="quiet-link quiet-link-muted"
 							>
-								Google Play ↗
+								Google Play
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M7 17 17 7" />
+									<path d="M7 7h10v10" />
+								</svg>
 							</a>
-							{app.repoUrl && (
-								<a
-									href={app.repoUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="cactus-link whitespace-nowrap text-textColor/75"
-								>
-									GitHub ↗
-								</a>
-							)}
 						</div>
-					</li>
-				))
-			}
-		</ul>
-	</section>
-	<section class="mt-16">
-		<h2 class="mb-4 text-xl title">Projects</h2>
-		<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-			{
-				projects.map((project) => (
-					<li class="flex flex-col justify-between rounded-lg border border-textColor/15 bg-textColor/[0.03] p-4 transition-colors hover:border-accent/60 hover:bg-textColor/[0.06]">
-						<div>
-							<div class="flex items-start justify-between gap-2">
-								<div class="flex flex-wrap items-center gap-x-1.5 font-semibold">
+						<span class="keycap">{leadApp.category}</span>
+					</div>
+				</article>
+
+				<div class="apps-stack">
+					{
+						secondaryApps.map((app) => (
+							<article class="card app-secondary">
+								<div>
+									<div class="app-top">
+										<a href={app.postUrl} class="app-id app-id-link">
+											<img
+												src={app.icon}
+												alt={`${app.name} icon`}
+												width="44"
+												height="44"
+												class="app-icon-sm"
+											/>
+											<div>
+												<h3 class="app-name">{app.name}</h3>
+												<p class="app-sub">{app.subtitle}</p>
+											</div>
+										</a>
+										<span class="keycap">{app.category}</span>
+									</div>
+									<p class="app-desc app-desc-sm">
+										{app.description}
+									</p>
+								</div>
+								<div class="inline-links">
+									<a href={app.postUrl} class="quiet-link">
+										Read note
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
 									<a
-										href={project.url}
+										href={app.playUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="cactus-link text-accent-2"
+										class="quiet-link quiet-link-muted"
 									>
-										{project.name}
+										Google Play
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M7 17 17 7" />
+											<path d="M7 7h10v10" />
+										</svg>
 									</a>
-									{project.secondaryLink && (
-										<>
-											<span class="text-textColor/50">&amp;</span>
-											<a
-												href={project.secondaryLink.url}
-												target="_blank"
-												rel="noopener noreferrer"
-												class="cactus-link text-accent-2"
-											>
-												{project.secondaryLink.label}
-											</a>
-										</>
-									)}
-								</div>
-								<span class="shrink-0 rounded border border-textColor/15 px-2 py-0.5 text-xs text-textColor/75">
-									{project.tag}
-								</span>
-							</div>
-							<p class="mt-2.5 text-xs leading-relaxed text-textColor/85">
-								{project.description}
-								{project.creditLink && (
-									<>
-										{" "}
+									{app.repoUrl && (
 										<a
-											href={project.creditLink.url}
+											href={app.repoUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="cactus-link"
+											class="quiet-link quiet-link-muted"
 										>
-											{project.creditLink.label}
+											Source
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M7 17 17 7" />
+												<path d="M7 7h10v10" />
+											</svg>
 										</a>
-									</>
-								)}
-							</p>
-						</div>
-					</li>
-				))
-			}
-		</ul>
-	</section>
+									)}
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Featured Visual Projects -->
+		<section id="projects" class="section-block" aria-label="Featured Projects">
+			<div class="section-head">
+				<h2 class="section-title">Featured projects</h2>
+				<a
+					href="https://github.com/tminhvu?tab=repositories"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="section-link"
+				>
+					All repositories
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M7 17 17 7" />
+						<path d="M7 7h10v10" />
+					</svg>
+				</a>
+			</div>
+
+			<div class="featured-grid">
+				{
+					featuredProjects.map((project) => (
+						<article class="card featured-card">
+							<a href={project.postUrl} class="featured-media">
+								<img src={project.image} alt={project.imageAlt} loading="lazy" />
+							</a>
+							<div class="featured-body">
+								<div class="featured-head">
+									<h3 class="featured-title">
+										<a href={project.postUrl}>{project.name}</a>
+									</h3>
+									<div class="featured-meta">
+										<span class="year-label font-mono-meta">{project.year}</span>
+										<span class="keycap">{project.tag}</span>
+									</div>
+								</div>
+								<p class="app-desc">{project.description}</p>
+								<div class="featured-foot">
+									<a href={project.postUrl} class="quiet-link">
+										Read note
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+									<a
+										href={project.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="quiet-link quiet-link-muted"
+									>
+										GitHub
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M7 17 17 7" />
+											<path d="M7 7h10v10" />
+										</svg>
+									</a>
+								</div>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Lower Split: More Projects + Writing -->
+		<section class="section-block lower-split">
+			<div aria-label="More open-source projects">
+				<div class="section-head">
+					<h2 class="section-title">More projects</h2>
+				</div>
+				<ul class="repo-list">
+					{
+						moreProjects.map((project) => (
+							<li class="repo-row">
+								<div class="repo-row-top">
+									<div class="repo-title-group">
+										{project.postUrl ? (
+											<a href={project.postUrl} class="repo-name">
+												{project.name}
+											</a>
+										) : (
+											<a
+												href={project.repoUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="repo-name"
+											>
+												{project.name}
+											</a>
+										)}
+										{project.secondaryLink && (
+											<>
+												<span class="repo-amp">&amp;</span>
+												<a
+													href={project.secondaryLink.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													class="repo-name"
+												>
+													{project.secondaryLink.label}
+												</a>
+											</>
+										)}
+									</div>
+									<div class="repo-actions">
+										<a
+											href={project.repoUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="repo-ext"
+											aria-label={`${project.name} on GitHub`}
+											title="Open on GitHub"
+										>
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M7 17 17 7" />
+												<path d="M7 7h10v10" />
+											</svg>
+										</a>
+										<span class="keycap">{project.tag}</span>
+									</div>
+								</div>
+								<p class="repo-desc">{project.description}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div id="writing" aria-label="Recent writing">
+				<div class="section-head">
+					<h2 class="section-title">Writing</h2>
+					<a href="/posts" class="section-link">
+						All posts
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+				<ul class="post-list">
+					{
+						allPostsByDate.map((post) => (
+							<li class="post-row">
+								<a href={post.url}>
+									<time class="post-date font-mono-meta">
+										{formatPostDate(post.frontmatter.publishDate)}
+									</time>
+									<span class="post-title">{post.frontmatter.title}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+	</div>
 </PageLayout>
+
+<style>
+	/* Atmospheric Scene Hero */
+	.hero-wrap {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.hero-scene {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.hero-scene img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: right center;
+		opacity: 0.92;
+	}
+
+	.hero-fade {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background:
+			linear-gradient(
+				90deg,
+				#141413 0%,
+				rgba(20, 20, 19, 0.94) 38%,
+				rgba(20, 20, 19, 0.45) 66%,
+				rgba(20, 20, 19, 0.12) 100%
+			),
+			linear-gradient(
+				180deg,
+				rgba(20, 20, 19, 0.35) 0%,
+				rgba(20, 20, 19, 0) 28%,
+				rgba(20, 20, 19, 0.15) 75%,
+				#141413 100%
+			);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		padding: 80px 0 88px;
+		max-width: 560px;
+	}
+
+	@media (min-width: 768px) {
+		.hero-content {
+			padding: 112px 0 120px;
+		}
+	}
+
+	.hero-identity {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 24px;
+	}
+
+	.hero-avatar {
+		width: 40px;
+		height: 40px;
+		border-radius: 10px;
+		border: 1px solid var(--border-strong);
+		object-fit: cover;
+	}
+
+	.hero-handle {
+		color: var(--text-secondary);
+		font-size: 13px;
+	}
+
+	.hero-title {
+		margin: 0;
+		font-size: 40px;
+		line-height: 1.08;
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		color: var(--text);
+	}
+
+	@media (min-width: 768px) {
+		.hero-title {
+			font-size: 56px;
+			letter-spacing: -0.03em;
+		}
+	}
+
+	.hero-sub {
+		margin: 20px 0 0;
+		font-size: 17px;
+		line-height: 1.55;
+		color: var(--text-secondary);
+		max-width: 480px;
+	}
+
+	.hero-actions {
+		margin-top: 32px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	/* Asymmetric Google Play Apps grid */
+	.apps-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	@media (min-width: 768px) {
+		.apps-grid {
+			grid-template-columns: 1.15fr 1fr;
+		}
+	}
+
+	.apps-stack {
+		display: grid;
+		grid-template-rows: 1fr 1fr;
+		gap: 16px;
+	}
+
+	.app-lead {
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.app-secondary {
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.app-top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.app-id {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		min-width: 0;
+	}
+
+	.app-id-link {
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.app-id-link:hover .app-name {
+		color: var(--accent);
+	}
+
+	.app-icon-lg {
+		width: 56px;
+		height: 56px;
+		border-radius: 12px;
+		border: 1px solid var(--border-strong);
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+
+	.app-icon-sm {
+		width: 44px;
+		height: 44px;
+		border-radius: 10px;
+		border: 1px solid var(--border-strong);
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+
+	.app-name {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.3;
+		color: var(--text);
+		transition: color 150ms var(--ease);
+	}
+
+	.app-sub {
+		margin: 2px 0 0;
+		font-size: 13px;
+		color: var(--text-muted);
+	}
+
+	.app-desc {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+
+	.app-desc-lg {
+		margin-top: 20px;
+	}
+
+	.app-desc-sm {
+		margin-top: 12px;
+	}
+
+	.app-foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--border);
+	}
+
+	.inline-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+	}
+
+	/* Featured Projects 2x2 */
+	.featured-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	@media (min-width: 720px) {
+		.featured-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.featured-card {
+		padding: 12px;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.featured-media {
+		display: block;
+		width: 100%;
+		height: 220px;
+		border-radius: 10px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		background: var(--raised);
+	}
+
+	.featured-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.featured-body {
+		padding: 16px 8px 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		flex: 1;
+	}
+
+	.featured-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.featured-title {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	.featured-title a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 150ms var(--ease);
+	}
+
+	.featured-title a:hover {
+		color: var(--accent);
+	}
+
+	.featured-meta {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.year-label {
+		font-size: 12px;
+		color: var(--text-muted);
+	}
+
+	.featured-foot {
+		margin-top: auto;
+		padding-top: 12px;
+		border-top: 1px solid var(--border);
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	/* Lower Split */
+	.lower-split {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 48px;
+	}
+
+	@media (min-width: 860px) {
+		.lower-split {
+			grid-template-columns: 1.15fr 1fr;
+			gap: 40px;
+		}
+	}
+
+	.repo-list,
+	.post-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.repo-row {
+		padding: 16px 0;
+		border-bottom: 1px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.repo-row-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.repo-title-group {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.repo-amp {
+		color: var(--text-muted);
+	}
+
+	.repo-actions {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		flex-shrink: 0;
+	}
+
+	.repo-ext {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--text-muted);
+		text-decoration: none;
+		transition: color 150ms var(--ease);
+	}
+
+	.repo-ext:hover {
+		color: var(--accent);
+	}
+
+	.repo-name {
+		color: var(--text);
+		text-decoration: none;
+		font-size: 15px;
+		font-weight: 500;
+		transition: color 150ms var(--ease);
+	}
+
+	.repo-name:hover {
+		color: var(--accent);
+	}
+
+	.repo-desc {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+
+	.post-row {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.post-row a {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 14px 0;
+		text-decoration: none;
+	}
+
+	.post-date {
+		font-size: 12px;
+		color: var(--text-muted);
+	}
+
+	.post-title {
+		font-size: 14px;
+		line-height: 1.45;
+		color: var(--text);
+		font-weight: 500;
+		transition: color 150ms var(--ease);
+	}
+
+	.post-row a:hover .post-title {
+		color: var(--accent);
+	}
+</style>
