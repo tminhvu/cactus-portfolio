@@ -409,6 +409,16 @@ a.keycap:hover {
 	margin: 2em 0;
 }
 
+.article-prose img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 1.75em 0;
+	border-radius: 12px;
+	border: 1px solid var(--border-strong);
+	background: var(--raised);
+}
+
 .article-prose pre .language-id {
 	display: none;
 }

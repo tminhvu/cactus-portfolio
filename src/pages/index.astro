@@ -29,6 +29,7 @@ interface PlayAppItem {
 	icon: string;
 	category: string;
 	downloads?: string;
+	rating?: string;
 	description: string;
 	repoUrl?: string;
 }
@@ -41,6 +42,7 @@ const leadApp: PlayAppItem = {
 	icon: "/images/apps/pomodoro.png",
 	category: "Education",
 	downloads: "10K+ installs",
+	rating: "4.2",
 	description:
 		"A straightforward Pomodoro timer with no gimmicks, onboarding walls, or clutter. Start a session, take a break, stay in flow.",
 };
@@ -53,6 +55,7 @@ const secondaryApps: PlayAppItem[] = [
 		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.moneytracker",
 		icon: "/images/apps/moneytracker.png",
 		category: "Finance",
+		rating: "5.0",
 		description:
 			"Record daily spending quickly and offline without mandatory accounts or complex budgeting screens.",
 	},
@@ -63,6 +66,7 @@ const secondaryApps: PlayAppItem[] = [
 		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pricecal",
 		icon: "/images/apps/pricecal.png",
 		category: "Lifestyle",
+		rating: "5.0",
 		description:
 			"Track items, photos, and running totals in your shopping basket before checkout.",
 		repoUrl: "https://github.com/tminhvu/pricecal",
@@ -72,7 +76,8 @@ const secondaryApps: PlayAppItem[] = [
 interface FeaturedProject {
 	name: string;
 	postUrl: string;
-	repoUrl: string;
+	externalUrl: string;
+	externalLabel: string;
 	tag: string;
 	year: string;
 	image: string;
@@ -82,9 +87,34 @@ interface FeaturedProject {
 
 const featuredProjects: FeaturedProject[] = [
 	{
+		name: "TypeSquad",
+		postUrl: "/posts/typesquad-group-mbti-quiz",
+		externalUrl: "https://typesquad.vercel.app",
+		externalLabel: "Live app",
+		tag: "Next.js",
+		year: "2026",
+		image: "/images/typesquad.png",
+		imageAlt: "TypeSquad live group MBTI quiz web app",
+		description:
+			"Live MBTI personality quiz for friend groups built with Next.js, Firebase Firestore, and OEJTS 1.2 — bilingual VI/EN with real-time room sync.",
+	},
+	{
+		name: "base",
+		postUrl: "/posts/flutter-base-app-template",
+		externalUrl: "https://github.com/tminhvu/base",
+		externalLabel: "GitHub",
+		tag: "Flutter",
+		year: "2026",
+		image: "/images/flutter-base.svg",
+		imageAlt: "Flutter Base App CLI tooling and layered architecture overview",
+		description:
+			"UI-free Android & iOS Flutter foundation with flavors, get_it, auto_route, Drift, Firebase, in-app fake API, layering tests, and CLI scaffolding tools.",
+	},
+	{
 		name: "desktop-niri",
 		postUrl: "/posts/desktop-niri-setup",
-		repoUrl: "https://github.com/tminhvu/desktop-niri",
+		externalUrl: "https://github.com/tminhvu/desktop-niri",
+		externalLabel: "GitHub",
 		tag: "Wayland",
 		year: "2026",
 		image: "/images/desktop-niri.png",
@@ -93,21 +123,10 @@ const featuredProjects: FeaturedProject[] = [
 			"Reproducible Ubuntu 26.04 desktop setup for Niri and DankMaterialShell with Waybar, Fuzzel, Fcitx 5 Bamboo, and a per-window mode watcher.",
 	},
 	{
-		name: "mellow.nvim",
-		postUrl: "/posts/nvim-lazies-cross-platform",
-		repoUrl: "https://github.com/tminhvu/mellow.nvim",
-		tag: "Lua",
-		year: "2025",
-		image:
-			"https://user-images.githubusercontent.com/1040966/196249241-173a1636-b74f-4767-b27f-2b3ed02cea26.png",
-		imageAlt: "Mellow.nvim dark colorscheme preview inside Kitty terminal",
-		description:
-			"Low-contrast dark colorscheme for Neovim with personal tweaks, forked from kvrohit/mellow.nvim.",
-	},
-	{
 		name: "flappy_bord",
 		postUrl: "/posts/lua-love2d-mini-games",
-		repoUrl: "https://github.com/tminhvu/flappy_bord",
+		externalUrl: "https://github.com/tminhvu/flappy_bord",
+		externalLabel: "GitHub",
 		tag: "LÖVE2D",
 		year: "2024",
 		image: "https://github.com/user-attachments/assets/d796a578-7c95-4a7c-a362-3fcce4e6f7e6",
@@ -115,23 +134,12 @@ const featuredProjects: FeaturedProject[] = [
 		description:
 			"Modular Flappy Bird clone built in Lua with LÖVE2D, split across bird, pipe pair, scrolling base, and audio modules.",
 	},
-	{
-		name: "snake-lua",
-		postUrl: "/posts/lua-love2d-mini-games",
-		repoUrl: "https://github.com/tminhvu/snake-lua",
-		tag: "LÖVE2D",
-		year: "2024",
-		image: "https://github.com/user-attachments/assets/acdba2e9-74fb-4ebd-8a9b-b21c2456f65c",
-		imageAlt: "Snake game gameplay preview built in Lua with LÖVE2D",
-		description:
-			"Compact arcade Snake implementation in a single Lua file with retro pixel typography.",
-	},
 ];
 
 interface CompactProject {
 	name: string;
 	postUrl?: string;
-	repoUrl: string;
+	repoUrl?: string;
 	tag: string;
 	description: string;
 	secondaryLink?: {
@@ -148,6 +156,14 @@ const moreProjects: CompactProject[] = [
 		tag: "Lua",
 		description:
 			"Cross-platform Neovim configuration using lazy.nvim, Neovide, and Alacritty + tmux/psmux.",
+	},
+	{
+		name: "mellow.nvim",
+		postUrl: "/posts/nvim-lazies-cross-platform",
+		repoUrl: "https://github.com/tminhvu/mellow.nvim",
+		tag: "Lua",
+		description:
+			"Low-contrast dark colorscheme for Neovim with personal tweaks, forked from kvrohit/mellow.nvim.",
 	},
 	{
 		name: "excel-normalizer",
@@ -170,6 +186,13 @@ const moreProjects: CompactProject[] = [
 		repoUrl: "https://github.com/tminhvu/purplerain-lua",
 		tag: "LÖVE2D",
 		description: "Purple Rain coding challenge with depth-scaled raindrops and ambient audio.",
+	},
+	{
+		name: "snake-lua",
+		postUrl: "/posts/lua-love2d-mini-games",
+		repoUrl: "https://github.com/tminhvu/snake-lua",
+		tag: "LÖVE2D",
+		description: "Compact arcade Snake implementation in a single Lua file with retro pixel typography.",
 	},
 	{
 		name: "monte-carlo-pi-estimator",
@@ -297,7 +320,17 @@ const moreProjects: CompactProject[] = [
 									<p class="app-sub">{leadApp.subtitle}</p>
 								</div>
 							</a>
-							<span class="keycap keycap-accent">{leadApp.downloads}</span>
+							<div class="app-badges">
+								{leadApp.rating && (
+									<span class="keycap keycap-rating" aria-label={`Rated ${leadApp.rating} out of 5`}>
+										<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+										</svg>
+										{leadApp.rating}
+									</span>
+								)}
+								<span class="keycap keycap-accent">{leadApp.downloads}</span>
+							</div>
 						</div>
 						<p class="app-desc app-desc-lg">
 							{leadApp.description}
@@ -348,7 +381,17 @@ const moreProjects: CompactProject[] = [
 												<p class="app-sub">{app.subtitle}</p>
 											</div>
 										</a>
-										<span class="keycap">{app.category}</span>
+										<div class="app-badges">
+											{app.rating && (
+												<span class="keycap keycap-rating" aria-label={`Rated ${app.rating} out of 5`}>
+													<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+														<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+													</svg>
+													{app.rating}
+												</span>
+											)}
+											<span class="keycap">{app.category}</span>
+										</div>
 									</div>
 									<p class="app-desc app-desc-sm">
 										{app.description}
@@ -441,12 +484,12 @@ const moreProjects: CompactProject[] = [
 										</svg>
 									</a>
 									<a
-										href={project.repoUrl}
+										href={project.externalUrl}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="quiet-link quiet-link-muted"
 									>
-										GitHub
+										{project.externalLabel}
 										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 											<path d="M7 17 17 7" />
 											<path d="M7 7h10v10" />
@@ -501,19 +544,21 @@ const moreProjects: CompactProject[] = [
 										)}
 									</div>
 									<div class="repo-actions">
-										<a
-											href={project.repoUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="repo-ext"
-											aria-label={`${project.name} on GitHub`}
-											title="Open on GitHub"
-										>
-											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-												<path d="M7 17 17 7" />
-												<path d="M7 7h10v10" />
-											</svg>
-										</a>
+										{project.repoUrl && (
+											<a
+												href={project.repoUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="repo-ext"
+												aria-label={`${project.name} on GitHub`}
+												title="Open on GitHub"
+											>
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+													<path d="M7 17 17 7" />
+													<path d="M7 7h10v10" />
+												</svg>
+											</a>
+										)}
 										<span class="keycap">{project.tag}</span>
 									</div>
 								</div>
@@ -719,6 +764,20 @@ const moreProjects: CompactProject[] = [
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 16px;
+	}
+
+	.app-badges {
+		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 6px;
+		flex-shrink: 0;
+	}
+
+	.keycap-rating {
+		gap: 5px;
+		color: var(--text);
 	}
 
 	.app-id {

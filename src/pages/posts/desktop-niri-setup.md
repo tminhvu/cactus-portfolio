@@ -8,6 +8,8 @@ tags: ["linux", "wayland", "niri"]
 
 After spending years on X11 setups, I put together [`tminhvu/desktop-niri`](https://github.com/tminhvu/desktop-niri) to make my Niri Wayland desktop reproducible from a fresh Ubuntu 26.04 install with a single `./setup.sh` script.
 
+![Niri Wayland desktop wallpaper and visual style](/images/desktop-niri.png)
+
 ## Two Niri Sessions, One Shared Config
 
 The setup installs two separate login sessions while sharing the same core Niri keybindings, layout, input, and display settings:
