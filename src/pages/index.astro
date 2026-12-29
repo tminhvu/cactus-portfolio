@@ -25,36 +25,59 @@ interface PlayAppItem {
 	name: string;
 	subtitle: string;
 	postUrl: string;
-	playUrl: string;
+	playUrl?: string;
+	playCheckId?: string;
 	icon: string;
+	iconBg: string;
 	category: string;
-	downloads?: string;
+	badge?: string;
+	badgeAccent?: boolean;
 	rating?: string;
+	statusNote?: string;
 	description: string;
 	repoUrl?: string;
 }
 
-const leadApp: PlayAppItem = {
-	name: "Simple Pomodoro Timer",
-	subtitle: "Focus timer for Android",
-	postUrl: "/posts/shipping-small-android-apps",
-	playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pomodoro",
-	icon: "/images/apps/pomodoro.png",
-	category: "Education",
-	downloads: "10K+ installs",
-	rating: "4.2",
-	description:
-		"A straightforward Pomodoro timer with no gimmicks, onboarding walls, or clutter. Start a session, take a break, stay in flow.",
-};
-
-const secondaryApps: PlayAppItem[] = [
+const playApps: PlayAppItem[] = [
+	{
+		name: "Kanso",
+		subtitle: "Daily spending towers",
+		postUrl: "/posts/kanso-daily-spending-towers",
+		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.aiphotracking",
+		playCheckId: "com.tminhvu.aiphotracking",
+		icon: "/images/apps/kanso.png",
+		iconBg: "#f3efe4",
+		category: "Finance",
+		badge: "In review",
+		badgeAccent: true,
+		rating: "5.0",
+		statusNote: "In review on Google Play",
+		description:
+			"Chat-first spending tracker that spreads costs across the days they cover and draws each day as a tower, in 17 languages.",
+	},
+	{
+		name: "Simple Pomodoro Timer",
+		subtitle: "Focus timer for Android",
+		postUrl: "/posts/shipping-small-android-apps",
+		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pomodoro",
+		icon: "/images/apps/pomodoro.png",
+		iconBg: "#0f0c0c",
+		category: "Education",
+		badge: "10K+ installs",
+		badgeAccent: true,
+		rating: "4.2",
+		description:
+			"A straightforward Pomodoro timer with no gimmicks, onboarding walls, or clutter. Start a session, take a break, stay in flow.",
+	},
 	{
 		name: "moneyTracker",
 		subtitle: "Daily expense log",
 		postUrl: "/posts/shipping-small-android-apps",
 		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.moneytracker",
 		icon: "/images/apps/moneytracker.png",
+		iconBg: "#1b1819",
 		category: "Finance",
+		badge: "Finance",
 		rating: "5.0",
 		description:
 			"Record daily spending quickly and offline without mandatory accounts or complex budgeting screens.",
@@ -65,7 +88,9 @@ const secondaryApps: PlayAppItem[] = [
 		postUrl: "/posts/pricecal-flutter-shopping-tracker",
 		playUrl: "https://play.google.com/store/apps/details?id=com.tminhvu.pricecal",
 		icon: "/images/apps/pricecal.png",
+		iconBg: "#ffc11d",
 		category: "Lifestyle",
+		badge: "Lifestyle",
 		rating: "5.0",
 		description:
 			"Track items, photos, and running totals in your shopping basket before checkout.",
@@ -304,138 +329,126 @@ const moreProjects: CompactProject[] = [
 			</div>
 
 			<div class="apps-grid">
-				<article class="card app-lead">
-					<div>
-						<div class="app-top">
-							<a href={leadApp.postUrl} class="app-id app-id-link">
-								<img
-									src={leadApp.icon}
-									alt={`${leadApp.name} icon`}
-									width="56"
-									height="56"
-									class="app-icon-lg"
-								/>
-								<div>
-									<h3 class="app-name">{leadApp.name}</h3>
-									<p class="app-sub">{leadApp.subtitle}</p>
-								</div>
-							</a>
-							<div class="app-badges">
-								{leadApp.rating && (
-									<span class="keycap keycap-rating" aria-label={`Rated ${leadApp.rating} out of 5`}>
-										<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-										</svg>
-										{leadApp.rating}
-									</span>
-								)}
-								<span class="keycap keycap-accent">{leadApp.downloads}</span>
-							</div>
-						</div>
-						<p class="app-desc app-desc-lg">
-							{leadApp.description}
-						</p>
-					</div>
-					<div class="app-foot">
-						<div class="inline-links">
-							<a href={leadApp.postUrl} class="quiet-link">
-								Read note
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-									<path d="M5 12h14" />
-									<path d="m12 5 7 7-7 7" />
-								</svg>
-							</a>
-							<a
-								href={leadApp.playUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="quiet-link quiet-link-muted"
-							>
-								Google Play
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-									<path d="M7 17 17 7" />
-									<path d="M7 7h10v10" />
-								</svg>
-							</a>
-						</div>
-						<span class="keycap">{leadApp.category}</span>
-					</div>
-				</article>
-
-				<div class="apps-stack">
-					{
-						secondaryApps.map((app) => (
-							<article class="card app-secondary">
-								<div>
-									<div class="app-top">
-										<a href={app.postUrl} class="app-id app-id-link">
-											<img
-												src={app.icon}
-												alt={`${app.name} icon`}
-												width="44"
-												height="44"
-												class="app-icon-sm"
-											/>
-											<div>
-												<h3 class="app-name">{app.name}</h3>
-												<p class="app-sub">{app.subtitle}</p>
-											</div>
-										</a>
-										<div class="app-badges">
-											{app.rating && (
-												<span class="keycap keycap-rating" aria-label={`Rated ${app.rating} out of 5`}>
-													<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-														<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-													</svg>
-													{app.rating}
-												</span>
-											)}
-											<span class="keycap">{app.category}</span>
+				{
+					playApps.map((app) => (
+						<article
+							class="card app-card"
+							data-play-check={app.playCheckId}
+							data-category={app.category}
+						>
+							<div>
+								<div class="app-top">
+									<a href={app.postUrl} class="app-id app-id-link">
+										<img
+											src={app.icon}
+											alt={`${app.name} icon`}
+											width="48"
+											height="48"
+											class="app-icon"
+											style={`background-color: ${app.iconBg};`}
+										/>
+										<div>
+											<h3 class="app-name">{app.name}</h3>
+											<p class="app-sub">{app.subtitle}</p>
 										</div>
-									</div>
-									<p class="app-desc app-desc-sm">
-										{app.description}
-									</p>
-								</div>
-								<div class="inline-links">
-									<a href={app.postUrl} class="quiet-link">
-										Read note
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<path d="M5 12h14" />
-											<path d="m12 5 7 7-7 7" />
-										</svg>
 									</a>
-									<a
-										href={app.playUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="quiet-link quiet-link-muted"
-									>
-										Google Play
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<path d="M7 17 17 7" />
-											<path d="M7 7h10v10" />
-										</svg>
-									</a>
-									{app.repoUrl && (
-										<a
-											href={app.repoUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="quiet-link quiet-link-muted"
+									{app.badge && (
+										<span
+											class:list={["keycap", app.badgeAccent && "keycap-accent"]}
+											data-play-badge
 										>
-											Source
-											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-												<path d="M7 17 17 7" />
-												<path d="M7 7h10v10" />
-											</svg>
-										</a>
+											{app.badge}
+										</span>
 									)}
 								</div>
-							</article>
-						))
-					}
-				</div>
+								<p class="app-desc">
+									{app.description}
+								</p>
+							</div>
+							<div class="app-bottom">
+								{app.rating && (
+									<div
+										class:list={["app-rating-row", app.playCheckId && "is-hidden"]}
+										data-play-rating
+										aria-label={`Rated ${app.rating} out of 5`}
+									>
+										<span class="app-stars" aria-hidden="true">
+											{[0, 1, 2, 3, 4].map((idx) => (
+												<svg
+													width="14"
+													height="14"
+													viewBox="0 0 24 24"
+													fill={idx < Math.floor(Number(app.rating)) ? "currentColor" : "none"}
+													stroke="currentColor"
+													stroke-width="1.6"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													class:list={[
+														"star-icon",
+														idx < Math.floor(Number(app.rating)) ? "star-filled" : "star-empty",
+													]}
+												>
+													<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+												</svg>
+											))}
+										</span>
+										<span class="app-rating-num font-mono-meta">{app.rating}</span>
+									</div>
+								)}
+								{app.statusNote && (
+									<div class="app-status-row font-mono-meta" data-play-status>
+										<span class="status-dot" aria-hidden="true" />
+										<span>{app.statusNote}</span>
+									</div>
+								)}
+								<div class="app-foot">
+									<div class="inline-links">
+										<a href={app.postUrl} class="quiet-link">
+											Read note
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+												<path d="M5 12h14" />
+												<path d="m12 5 7 7-7 7" />
+											</svg>
+										</a>
+										{app.playUrl && (
+											<a
+												href={app.playUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class:list={[
+													"quiet-link",
+													"quiet-link-muted",
+													app.playCheckId && "is-hidden",
+												]}
+												data-play-link
+											>
+												Google Play
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+													<path d="M7 17 17 7" />
+													<path d="M7 7h10v10" />
+												</svg>
+											</a>
+										)}
+										{app.repoUrl && (
+											<a
+												href={app.repoUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="quiet-link quiet-link-muted"
+											>
+												Source
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+													<path d="M7 17 17 7" />
+													<path d="M7 7h10v10" />
+												</svg>
+											</a>
+										)}
+									</div>
+								</div>
+							</div>
+						</article>
+					))
+				}
 			</div>
 		</section>
 
@@ -724,60 +737,90 @@ const moreProjects: CompactProject[] = [
 		color: var(--accent);
 	}
 
-	/* Asymmetric Google Play Apps grid */
+	/* Google Play Apps 2x2 grid */
 	.apps-grid {
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 16px;
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 720px) {
 		.apps-grid {
-			grid-template-columns: 1.15fr 1fr;
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 
-	.apps-stack {
-		display: grid;
-		grid-template-rows: 1fr 1fr;
-		gap: 16px;
-	}
-
-	.app-lead {
-		padding: 24px;
+	.app-card {
+		padding: 20px 24px;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		gap: 24px;
-	}
-
-	.app-secondary {
-		padding: 20px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 16px;
+		gap: 20px;
 	}
 
 	.app-top {
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
-		gap: 16px;
+		gap: 12px;
 	}
 
-	.app-badges {
-		display: inline-flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		align-items: center;
-		gap: 6px;
+	.app-icon {
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
+		border: 1px solid var(--border-strong);
+		object-fit: cover;
 		flex-shrink: 0;
 	}
 
-	.keycap-rating {
-		gap: 5px;
-		color: var(--text);
+	.app-bottom {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.app-rating-row,
+	.app-status-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.app-status-row {
+		font-size: 12px;
+		color: var(--text-secondary);
+	}
+
+	.status-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 999px;
+		background: var(--accent);
+	}
+
+	.is-hidden {
+		display: none !important;
+	}
+
+	.app-stars {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+	}
+
+	.star-filled {
+		color: var(--star-gold);
+	}
+
+	.star-empty {
+		color: var(--text-muted);
+		opacity: 0.45;
+	}
+
+	.app-rating-num {
+		font-size: 12px;
+		color: var(--text-secondary);
 	}
 
 	.app-id {
@@ -830,18 +873,10 @@ const moreProjects: CompactProject[] = [
 	}
 
 	.app-desc {
-		margin: 0;
+		margin: 14px 0 0;
 		font-size: 14px;
 		line-height: 1.55;
 		color: var(--text-secondary);
-	}
-
-	.app-desc-lg {
-		margin-top: 20px;
-	}
-
-	.app-desc-sm {
-		margin-top: 12px;
 	}
 
 	.app-foot {
@@ -1065,3 +1100,57 @@ const moreProjects: CompactProject[] = [
 		color: var(--accent);
 	}
 </style>
+
+<script is:inline>
+	(function () {
+		const DAY_MS = 24 * 60 * 60 * 1000;
+		const cards = document.querySelectorAll("[data-play-check]");
+		function markLive(card) {
+			const badge = card.querySelector("[data-play-badge]");
+			const status = card.querySelector("[data-play-status]");
+			const rating = card.querySelector("[data-play-rating]");
+			const link = card.querySelector("[data-play-link]");
+			const category = card.getAttribute("data-category");
+			if (badge && category) {
+				badge.textContent = category;
+				badge.classList.remove("keycap-accent");
+			}
+			if (status) status.classList.add("is-hidden");
+			if (rating) rating.classList.remove("is-hidden");
+			if (link) link.classList.remove("is-hidden");
+		}
+		cards.forEach(function (card) {
+			const id = card.getAttribute("data-play-check");
+			if (!id) return;
+			const cacheKey = "play_status_" + id;
+			try {
+				const raw = localStorage.getItem(cacheKey);
+				if (raw) {
+					const cached = JSON.parse(raw);
+					if (cached && cached.live) {
+						markLive(card);
+						return;
+					}
+					if (cached && Date.now() - cached.checkedAt < DAY_MS) {
+						return;
+					}
+				}
+			} catch (_) {}
+			fetch("/api/play-status?id=" + encodeURIComponent(id))
+				.then(function (r) {
+					return r.ok ? r.json() : null;
+				})
+				.then(function (data) {
+					if (!data) return;
+					try {
+						localStorage.setItem(
+							cacheKey,
+							JSON.stringify({ live: !!data.live, checkedAt: Date.now() })
+						);
+					} catch (_) {}
+					if (data.live) markLive(card);
+				})
+				.catch(function () {});
+		});
+	})();
+</script>

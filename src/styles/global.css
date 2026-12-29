@@ -19,6 +19,7 @@
 	--accent-border: rgba(47, 111, 68, 0.32);
 	--accent-underline: rgba(47, 111, 68, 0.42);
 	--accent-ink: #fdfbf7;
+	--star-gold: #c98a18;
 	--hero-bg-rgb: 247, 244, 238;
 	--hero-img-opacity: 0.78;
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -49,6 +50,7 @@
 	--accent-border: rgba(143, 196, 156, 0.28);
 	--accent-underline: rgba(143, 196, 156, 0.4);
 	--accent-ink: #121714;
+	--star-gold: #e6b347;
 	--hero-bg-rgb: 20, 20, 19;
 	--hero-img-opacity: 0.92;
 
