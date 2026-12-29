@@ -28,12 +28,13 @@ const {
 				root.classList.toggle("dark", isDark);
 				const meta = document.querySelector("meta[name='theme-color']");
 				if (meta) {
-					meta.setAttribute("content", isDark ? "#141413" : "#f7f4ee");
+					meta.setAttribute("content", isDark ? "#0e2238" : "#edf2f7");
 				}
 			})();
 		</script>
 	</head>
 	<body>
+		<div class="bp-paper-grain" aria-hidden="true"></div>
 		<SkipLink />
 		<Header />
 		<main id="main" class="flex-1">

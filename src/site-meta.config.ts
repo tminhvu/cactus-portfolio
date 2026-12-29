@@ -6,8 +6,8 @@ const siteMeta = {
 	ogLocale: "en_US",
 	githubUrl: "https://github.com/tminhvu",
 	playUrl: "https://play.google.com/store/apps/developer?id=tminhvu",
-	themeColorLight: "#141413",
-	themeColorDark: "#141413",
+	themeColorLight: "#edf2f7",
+	themeColorDark: "#0e2238",
 };
 
 export default siteMeta;

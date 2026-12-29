@@ -89,7 +89,7 @@ const isAbout = pathname === "/about" || pathname === "/about/";
 			} catch (_) {}
 			const meta = document.querySelector("meta[name='theme-color']");
 			if (meta) {
-				meta.setAttribute("content", nextIsDark ? "#141413" : "#f7f4ee");
+				meta.setAttribute("content", nextIsDark ? "#0e2238" : "#edf2f7");
 			}
 		});
 	})();
@@ -157,7 +157,7 @@ const isAbout = pathname === "/about" || pathname === "/about/";
 		width: 32px;
 		height: 32px;
 		padding: 0;
-		border-radius: 8px;
+		border-radius: 4px;
 		background: var(--surface);
 		border: 1px solid var(--border-strong);
 		color: var(--text-secondary);
