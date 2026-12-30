@@ -1,8 +1,8 @@
 ---
 layout: "@/layouts/BlogPost"
-title: "Simple Pomodoro Timer: A No-Gimmick Focus Timer (10K+ Installs)"
+title: "Simple Pomodoro Timer: A No-Gimmick Focus Timer (15K+ Installs)"
 publishDate: 17 October 2026
-description: "Use case and React Native + Expo stack behind Simple Pomodoro Timer — a distraction-free Android timer with 10K+ downloads on Google Play."
+description: "Use case and React Native + Expo stack behind Simple Pomodoro Timer — a distraction-free Android timer with 15K+ downloads on Google Play."
 tags: ["android", "react-native", "mobile", "indie"]
 ---
 
@@ -15,7 +15,7 @@ Most Pomodoro apps turn a 25-minute countdown into a social network: sign-up wal
 - **Predictable rhythm**: Configurable work and break intervals persisted locally so your preferred cadence is ready every time you open the app.
 - **Audio feedback**: Lightweight chime playback via `expo-av` when a work or break block finishes.
 
-That restraint is what resonated with users — the app has crossed **10,000+ installs** on Google Play with zero marketing spend.
+That restraint is what resonated with users — the app has crossed **15,000+ installs** on Google Play with zero marketing spend.
 
 ## Tech Stack
 
